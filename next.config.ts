@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
-  allowedDevOrigins: ["192.168.8.75"],
+  allowedDevOrigins: ["192.168.8.75"], //allowing cross origin requests from this IP address
   turbopack: {
     rules: {
       "*.css": {
