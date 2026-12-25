@@ -46,6 +46,12 @@ bookingSchema.pre("save", async function () {
   if (!exists) throw new Error(`Event ${this.eventId} does not exist`);
 });
 
+bookingSchema.index({ eventId: 1, email: 1 }, { unique: true });
+
+bookingSchema.index({ eventId: 1, createdAt: -1 });
+
+bookingSchema.index({ email: 1, createdAt: -1 });
+
 const Booking =
   (models.Booking as Model<IBooking> | undefined) ??
   model<IBooking>("Booking", bookingSchema);
