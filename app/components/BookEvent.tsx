@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import { createBooking } from "@/lib/booking.action";
 
 const BookEvent = ({ eventId, slug }: { eventId: string; slug: string }) => {
   const [email, setEmail] = useState("");
@@ -8,15 +9,15 @@ const BookEvent = ({ eventId, slug }: { eventId: string; slug: string }) => {
   const handleSubmit = async (e: React.SubmitEvent) => {
     e.preventDefault();
 
-    // const { success } = await createBooking({ eventId, slug, email });
+    const { success, error } = await createBooking({ eventId, slug, email });
 
-    // if (success) {
-    setSubmitted(true);
-    //   posthog.capture("event_booked", { eventId, slug, email });
-    // } else {
-    //   console.error("Booking creation failed");
-    //   posthog.captureException("Booking creation failed");
-    // }
+    if (success) {
+      setSubmitted(true);
+      // posthog.capture("event_booked", { eventId, slug, email });
+    } else {
+      console.error("Booking creation failed", error);
+      // posthog.captureException("Booking creation failed");
+    }
   };
   return (
     <div id="book-event">

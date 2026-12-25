@@ -4,6 +4,7 @@ import Image from "next/image";
 import BookEvent from "./BookEvent";
 import { getSimilarEventsBySlug } from "@/lib/actions";
 import EventCard from "@/app/components/EventCard";
+import { cacheLife } from "next/cache";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
@@ -54,7 +55,7 @@ const EventTags = ({ tags }: { tags: string[] }) => {
 
 const EventDetails = async ({ params }: { params: Promise<string> }) => {
   "use cache";
-
+  cacheLife("hours");
   const slug = await params;
 
   const response = await fetch(`${BASE_URL}/api/events/${slug}`);
