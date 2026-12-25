@@ -4,6 +4,7 @@ import Event from "./event.model";
 export interface IBooking {
   eventId: Types.ObjectId;
   email: string;
+  slug: string;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -30,6 +31,11 @@ const bookingSchema = new Schema<IBooking>(
       maxlength: 254,
       match: [EMAIL_PATTERN, "Invalid email address"],
     },
+    slug: {
+      type: String,
+      required: [true, "slug is required"],
+      trim: true,
+    },
   },
   { timestamps: true },
 );
@@ -47,6 +53,7 @@ bookingSchema.pre("save", async function () {
 });
 
 bookingSchema.index({ eventId: 1, email: 1 }, { unique: true });
+bookingSchema.index({ slug: 1, createdAt: -1 });
 
 bookingSchema.index({ eventId: 1, createdAt: -1 });
 
