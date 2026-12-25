@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const EventCard = ({ title, image, slug, location, date, time }: EventItem) => {
   return (
-    <Link href={`/events/${title}`} id="event-card">
+    <Link href={`/events/${slug}`} id="event-card">
       <Image
         src={image}
         alt={title}
